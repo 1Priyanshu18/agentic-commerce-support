@@ -169,6 +169,13 @@ def test_large_refund_waits_for_the_manager(conn, make, approve, news):
     assert waiting is None
 
 
+def test_large_refund_for_a_cancelled_order_waits_too(conn):
+    cancel = ("cancel_order", {"order_id": 1004})
+    chat = Chat("C004", CANCEL[0], cancel, "Done.", "Done.", PASS)
+    chat.send("Cancel order 1004")
+    assert chat.resume({"yes": True})[1]["type"] == "manager"
+
+
 def test_chat_keeps_waiting_until_the_manager_decides(conn):
     chat = Chat("C017", *REFUND, TRUTH, PASS)
     _, before = chat.send()

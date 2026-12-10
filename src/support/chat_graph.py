@@ -102,12 +102,12 @@ def tool_results(messages):
 
 
 def refund_requests(messages):
-    """Order numbers the agents asked to refund."""
+    """Order numbers the agents asked to refund or cancel."""
     return [
         call["args"].get("order_id")
         for m in with_helpers(messages)
         for call in getattr(m, "tool_calls", [])
-        if call["name"] == "request_refund"
+        if call["name"] in ("request_refund", "cancel_order")
     ]
 
 

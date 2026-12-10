@@ -85,12 +85,10 @@ def get_order(conn, order):
 def cancel_order(conn, order):
     check_not_shipped(order)
     conn.execute("update orders set status = 'cancelled' where id = %s", (order["id"],))
+    order["status"] = "cancelled"
     if order["payment"] == "cod":
         return f"Order {order['id']} is cancelled. Nothing was paid, so there is no refund."
-    return (
-        f"Order {order['id']} is cancelled. The refund of ₹{order['amount']:,} is due"
-        " but not requested yet."
-    )
+    return f"Order {order['id']} is cancelled. {request_refund(conn, order, 'cancelled')}"
 
 
 def change_address(conn, order, address):

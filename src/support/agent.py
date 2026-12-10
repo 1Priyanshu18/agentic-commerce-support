@@ -22,7 +22,7 @@ ORDER_RULES = """- Always call get_order before you change an order or refund it
 - If you don't know the order number, call list_orders. If several could fit, ask which.
 - Only do what the customer asked for.
 - A damaged item is refunded without a return.
-- After cancelling a prepaid order, request the refund with reason "cancelled".
+- Cancelling a prepaid order also refunds it, so don't request that refund again.
 - Finish every step before you reply. Never say you will do something later.
 - If a tool replies "Refused", nothing happened. Don't retry. Say it can't be done and why.
 - If a refund is waiting for a manager, say so. It is not paid yet."""
@@ -89,7 +89,8 @@ def ask_before_cancelling(tools):
 
     @tool
     async def cancel_order(order_id: int) -> str:
-        """Cancel an order that hasn't shipped. The customer is asked to confirm first."""
+        """Cancel an order that hasn't shipped. The customer is asked to confirm first, and a
+        prepaid order is also refunded."""
         found = as_text(await by_name["get_order"].ainvoke({"order_id": order_id}))
         order = {} if found.startswith("Refused") else json.loads(found)
         if order.get("status") in ("placed", "packed"):

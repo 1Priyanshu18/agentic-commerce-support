@@ -31,7 +31,7 @@ def get_order(ctx: Context, order_id: int) -> str:
 
 @mcp.tool()
 def cancel_order(ctx: Context, order_id: int) -> str:
-    """Cancel an order that hasn't shipped. This can't be undone and doesn't refund the money."""
+    """Cancel an order that hasn't shipped, and refund it if it was prepaid. Can't be undone."""
     return perform(ctx, orders.cancel_order, order_id)
 
 

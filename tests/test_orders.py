@@ -35,10 +35,21 @@ def status(conn, order_id):
     return conn.execute("select status from orders where id = %s", (order_id,)).fetchone()[0]
 
 
-@pytest.mark.parametrize("order_id", [1001, 1003, 1004, 1005, 1080])
-def test_cancel_before_shipping(conn, order_id):
+@pytest.mark.parametrize(
+    "order_id, refunded",
+    [
+        (1001, [(749, "paid")]),
+        (1008, [(2000, "paid")]),
+        (1002, [(15999, "pending")]),
+        (1003, []),  # cash on delivery
+        (1004, [(4500, "pending")]),
+        (1005, []),  # cash on delivery
+    ],
+)
+def test_cancelling_before_shipping_also_refunds(conn, order_id, refunded):
     assert "is cancelled" in as_owner(conn, cancel_order, order_id)
     assert status(conn, order_id) == "cancelled"
+    assert refunds(conn, order_id) == refunded
 
 
 @pytest.mark.parametrize("order_id", [1009, 1010, 1011, 1014, 1055, 1079])
