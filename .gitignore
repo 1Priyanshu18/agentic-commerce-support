@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Run outputs and secrets: never committed
+runs/
+kaggle.json
+.env
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+
+# local working notes (kept out of the public repo)
+CLAUDE.md
+PROJECT_OVERVIEW.md
+FEATURE_TRACKER.md
+DEVELOPMENT_LOG.md
+.claude/
