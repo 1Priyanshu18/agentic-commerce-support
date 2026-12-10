@@ -66,6 +66,7 @@ create table audit_log (
     at timestamptz not null default now(),
     actor text not null,
     action text not null,
-    order_id int references orders,
+    order_id int,
+    outcome text not null check (outcome in ('done', 'refused')),
     detail text
 );
