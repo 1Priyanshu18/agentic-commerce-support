@@ -135,7 +135,7 @@ def test_rejected_refund_cannot_be_asked_for_again(conn):
 
 def test_two_refunds_at_the_same_moment(conn):
     def ask(_):
-        with psycopg.connect(settings.DATABASE_URL, options="-csearch_path=test") as own_conn:
+        with psycopg.connect(settings.DATABASE_URL) as own_conn:
             return refund(own_conn, 1037, 749, "damaged")
 
     with ThreadPoolExecutor() as pool:

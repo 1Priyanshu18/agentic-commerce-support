@@ -52,7 +52,8 @@ def start_return(ctx: Context, order_id: int, reason: Literal["changed mind", "d
 def request_refund(
     ctx: Context, order_id: int, amount: int, reason: Literal["cancelled", "returned", "damaged"]
 ) -> str:
-    """Request a refund in rupees. On expensive orders it waits for a manager."""
+    """Request a refund in rupees, no more than the amount shown by get_order. On expensive orders
+    it waits for a manager."""
     return perform(ctx, orders.request_refund, order_id, amount=amount, reason=reason)
 
 

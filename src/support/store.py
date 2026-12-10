@@ -3,7 +3,7 @@ import random
 from datetime import timedelta
 from pathlib import Path
 
-from support import settings
+from support import knowledge, settings
 
 ROOT = Path(__file__).parents[2]
 SEED = 42
@@ -48,7 +48,12 @@ def build_store(conn):
                     " values (%s, %s, %s, %s, %s)",
                     (o["id"], o["refund_amount"], reason, o["refund_status"], note),
                 )
-        cur.executemany("insert into policy_sections values (%s, %s, %s, %s)", read_policies())
+        sections = read_policies()
+        vectors = knowledge.embed(tuple(f"{title}. {body}" for _, _, title, body in sections))
+        cur.executemany(
+            "insert into policy_sections values (%s, %s, %s, %s, %s)",
+            [(*section, vector) for section, vector in zip(sections, vectors, strict=True)],
+        )
 
 
 def ordinary_orders(customers, products, test_orders, count=120):

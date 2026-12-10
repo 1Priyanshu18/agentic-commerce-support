@@ -7,7 +7,6 @@ import pytest
 import uvicorn
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
-from support import settings
 from support.orders_server import mcp
 
 
@@ -25,13 +24,6 @@ def url():
     yield f"http://127.0.0.1:{port}/mcp"
     server.should_exit = True
     thread.join()
-
-
-@pytest.fixture(autouse=True)
-def use_test_store(conn, monkeypatch):
-    monkeypatch.setattr(
-        settings, "DATABASE_URL", settings.DATABASE_URL + "?options=-csearch_path%3Dtest"
-    )
 
 
 def get_tools(url, headers):
@@ -54,7 +46,7 @@ def test_headphones_refund_waits_for_a_manager(conn, url):
     assert row == (4500, "pending")
 
 
-def test_identity_comes_from_the_login(url):
+def test_identity_comes_from_the_login(conn, url):
     tools = get_tools(url, {"x-customer-id": "C050"})
     # a model that makes up a customer_id gets nowhere
     assert call(tools["cancel_order"], order_id=1001, customer_id="C001").startswith("Refused")

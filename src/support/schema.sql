@@ -1,3 +1,5 @@
+create extension if not exists vector;
+
 drop table if exists customers, products, orders, returns, refunds, tickets, policy_sections,
     audit_log cascade;
 
@@ -58,6 +60,8 @@ create table policy_sections (
     section int,
     title text not null,
     body text not null,
+    embedding vector(384) not null,
+    words tsvector generated always as (to_tsvector('english', title || ' ' || body)) stored,
     primary key (policy, section)
 );
 
