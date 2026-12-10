@@ -17,9 +17,11 @@ CUDA_VISIBLE_DEVICES=0 nohup /kaggle/temp/vllm/bin/vllm serve Qwen/Qwen3-8B-AWQ 
     --dtype half --max-model-len 8192 --gpu-memory-utilization 0.9 \
     --enable-auto-tool-choice --tool-call-parser hermes --enable-prefix-caching \
     > /kaggle/working/vllm.log 2>&1 &
+vllm_pid=$!
 
 for _ in $(seq 120); do
     curl -sf 127.0.0.1:8000/health > /dev/null && echo "vLLM is up" && exit 0
+    kill -0 $vllm_pid 2> /dev/null || break
     sleep 10
 done
 echo "vLLM did not start"
