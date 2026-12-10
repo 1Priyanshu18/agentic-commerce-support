@@ -126,6 +126,15 @@ def login(body: Login):
     return {"token": token}
 
 
+@app.get("/orders")
+def own_orders(customer_id: Customer):
+    return query(
+        "select o.id, p.name as product, o.amount, o.status from orders o"
+        " join products p on p.id = o.product_id where o.customer_id = %s order by o.id",
+        customer_id,
+    )
+
+
 @app.post("/chats")
 def start_chat(customer_id: Customer):
     chat_id = uuid.uuid4().hex

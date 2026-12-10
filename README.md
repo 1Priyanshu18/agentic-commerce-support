@@ -12,7 +12,8 @@ uv, Docker and Ollama installed:
 docker compose up -d
 uv run python scripts/build_store.py
 ollama create support-qwen -f Modelfile
-uv run python scripts/chat.py C017
+uv run python scripts/run.py
 ```
 
-Add `--one-agent` to the last command to chat with a single agent instead.
+Then open http://127.0.0.1:8501. To see what each agent does, chat in the terminal instead with
+`uv run python scripts/chat.py C017`. Add `--one-agent` for a single agent.

@@ -89,6 +89,9 @@ def test_customers_cannot_approve_or_read_other_chats(client, use_script):
     assert client.get(chat, headers=other).status_code == 404
     assert client.post(f"{chat}/messages", headers=other, json={"text": "Hi"}).status_code == 404
     assert client.get(chat).status_code == 401
+    orders = client.get("/orders", headers=login(client, "C017")).json()
+    assert 1043 in [o["id"] for o in orders]
+    assert 1001 not in [o["id"] for o in orders]
 
 
 def test_notes_are_saved_when_a_chat_ends(client, use_script):
