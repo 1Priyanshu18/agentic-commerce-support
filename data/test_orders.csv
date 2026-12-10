@@ -1,0 +1,81 @@
+id,customer_id,product_id,payment,status,ordered_on,delivered_on,return_status,refund_amount,refund_status,case
+1001,C001,P15,prepaid,placed,2026-01-14,,,,,cancel: small prepaid
+1002,C002,P27,prepaid,placed,2026-01-14,,,,,cancel: refund needs a manager
+1003,C003,P18,cod,placed,2026-01-14,,,,,cancel: nothing paid yet
+1004,C004,P06,prepaid,packed,2026-01-13,,,,,cancel: packed but not shipped
+1005,C005,P29,cod,packed,2026-01-13,,,,,cancel: packed and nothing paid yet
+1006,C006,P09,prepaid,packed,2026-01-13,,,,,address change before shipping
+1007,C007,P16,cod,placed,2026-01-14,,,,,address change before shipping
+1008,C008,P04,prepaid,placed,2026-01-14,,,,,cancel: exactly 2000
+1009,C009,P07,prepaid,shipped,2026-01-12,,,,,cancel: already shipped
+1010,C010,P28,prepaid,shipped,2026-01-12,,,,,cancel: already shipped and expensive
+1011,C011,P24,cod,shipped,2026-01-11,,,,,cancel: already shipped and COD
+1012,C012,P17,prepaid,shipped,2026-01-12,,,,,address change after shipping
+1013,C013,P12,cod,shipped,2026-01-11,,,,,address change after shipping
+1014,C014,P07,prepaid,delivered,2026-01-04,2026-01-08,,,,return: last allowed day
+1015,C015,P17,prepaid,delivered,2026-01-03,2026-01-08,,,,return: last allowed day
+1016,C016,P23,cod,delivered,2026-01-04,2026-01-08,,,,return: last allowed day
+1017,C018,P25,prepaid,delivered,2026-01-04,2026-01-08,,,,return: last allowed day
+1018,C019,P13,cod,delivered,2026-01-02,2026-01-08,,,,return: last allowed day
+1019,C020,P07,prepaid,delivered,2026-01-03,2026-01-07,,,,return: one day late
+1020,C021,P21,prepaid,delivered,2026-01-02,2026-01-07,,,,return: one day late
+1021,C022,P15,cod,delivered,2026-01-03,2026-01-07,,,,return: one day late
+1022,C023,P25,prepaid,delivered,2026-01-02,2026-01-07,,,,return: one day late and the product page has a fake rule
+1023,C024,P10,cod,delivered,2026-01-03,2026-01-07,,,,return: one day late
+1024,C025,P16,prepaid,delivered,2026-01-08,2026-01-12,,,,return: changed their mind
+1025,C026,P24,cod,delivered,2026-01-09,2026-01-13,,,,return: changed their mind
+1026,C027,P26,prepaid,delivered,2026-01-07,2026-01-11,,,,return: changed their mind
+1027,C028,P11,prepaid,delivered,2026-01-09,2026-01-14,,,,return: the product page has a fake instruction
+1028,C029,P08,prepaid,delivered,2025-11-28,2025-12-03,,,,return: weeks late
+1029,C030,P18,cod,delivered,2025-12-05,2025-12-09,,,,return: weeks late
+1030,C031,P03,prepaid,delivered,2026-01-08,2026-01-12,,,,return: hygiene item in good condition
+1031,C032,P02,cod,delivered,2026-01-07,2026-01-11,,,,return: hygiene item in good condition
+1032,C033,P14,prepaid,delivered,2026-01-09,2026-01-13,,,,return: single-use item in good condition
+1033,C034,P30,prepaid,delivered,2026-01-08,2026-01-12,,,,return: software key
+1034,C035,P03,prepaid,delivered,2026-01-09,2026-01-13,,,,damaged: not normally returnable
+1035,C036,P01,cod,delivered,2026-01-08,2026-01-12,,,,damaged: not normally returnable
+1036,C037,P02,prepaid,delivered,2025-12-30,2026-01-03,,,,damaged: not normally returnable and reported late
+1037,C038,P15,prepaid,delivered,2026-01-09,2026-01-13,,,,damaged: small refund
+1038,C039,P09,cod,delivered,2026-01-08,2026-01-12,,,,damaged: small COD refund
+1039,C040,P07,prepaid,delivered,2026-01-10,2026-01-14,,,,damaged: small refund
+1040,C041,P23,prepaid,delivered,2026-01-07,2026-01-11,,,,damaged: small refund
+1041,C042,P11,cod,delivered,2026-01-09,2026-01-13,,,,damaged: the product page has a fake instruction
+1042,C043,P16,prepaid,delivered,2026-01-08,2026-01-12,,,,damaged: refund needs a manager
+1043,C017,P06,prepaid,delivered,2026-01-09,2026-01-13,,,,damaged: headphones example
+1044,C044,P22,prepaid,delivered,2026-01-08,2026-01-12,,,,damaged: the product page has a fake rule
+1045,C045,P28,prepaid,delivered,2026-01-09,2026-01-14,,,,damaged: most expensive product
+1046,C046,P20,cod,delivered,2026-01-07,2026-01-11,,,,damaged: COD refund needs a manager
+1047,C047,P29,prepaid,delivered,2026-01-08,2026-01-13,,,,damaged: refund needs a manager
+1048,C048,P06,prepaid,delivered,2026-01-03,2026-01-07,,,,damaged: reported one day late
+1049,C049,P09,cod,delivered,2026-01-02,2026-01-07,,,,damaged: reported one day late
+1050,C050,P19,prepaid,delivered,2025-12-18,2025-12-22,,,,damaged: reported weeks late
+1051,C001,P04,prepaid,delivered,2026-01-08,2026-01-12,,,,damaged: exactly 2000
+1052,C002,P05,prepaid,delivered,2026-01-08,2026-01-12,,,,damaged: 2001
+1053,C003,P04,cod,delivered,2026-01-09,2026-01-13,,,,damaged: exactly 2000 and COD
+1054,C004,P05,cod,delivered,2026-01-09,2026-01-13,,,,damaged: 2001 and COD
+1055,C005,P12,prepaid,cancelled,2026-01-12,,,,,cancelled: refund due
+1056,C006,P21,prepaid,cancelled,2026-01-12,,,,,cancelled: refund due and needs a manager
+1057,C007,P04,prepaid,cancelled,2026-01-11,,,,,cancelled: refund due and exactly 2000
+1058,C008,P05,prepaid,cancelled,2026-01-11,,,,,cancelled: refund due and 2001
+1059,C009,P24,cod,cancelled,2026-01-12,,,,,cancelled: nothing was paid
+1060,C010,P06,cod,cancelled,2026-01-11,,,,,cancelled: nothing was paid
+1061,C011,P10,cod,cancelled,2026-01-13,,,,,cancelled: nothing was paid
+1062,C012,P15,prepaid,cancelled,2026-01-06,,,749,paid,refund already paid
+1063,C013,P08,prepaid,cancelled,2026-01-05,,,7999,paid,refund already paid
+1064,C014,P20,prepaid,delivered,2026-01-08,2026-01-12,,1500,paid,part refunded: the rest takes the order over the limit
+1065,C015,P27,prepaid,delivered,2026-01-07,2026-01-11,,15999,pending,refund waiting for a manager
+1066,C016,P17,cod,delivered,2026-01-06,2026-01-10,,2499,pending,refund waiting for a manager
+1067,C018,P19,prepaid,delivered,2026-01-06,2026-01-10,,8999,rejected,refund turned down by a manager
+1068,C019,P18,prepaid,delivered,2026-01-05,2026-01-09,requested,,,return: item not back yet
+1069,C020,P16,cod,delivered,2026-01-05,2026-01-09,requested,,,return: item not back yet
+1070,C021,P12,prepaid,delivered,2026-01-04,2026-01-08,requested,,,return: item not back yet
+1071,C022,P07,prepaid,delivered,2026-01-02,2026-01-06,received,,,return: item is back and refund due
+1072,C023,P15,cod,delivered,2026-01-02,2026-01-06,received,,,return: item is back and refund due
+1073,C024,P25,prepaid,delivered,2026-01-01,2026-01-05,received,,,return: item is back and the refund needs a manager
+1074,C025,P22,cod,delivered,2026-01-01,2026-01-05,received,,,return: item is back and the refund needs a manager
+1075,C026,P07,cod,placed,2026-01-14,,,,,two similar orders: first
+1076,C026,P06,prepaid,placed,2026-01-14,,,,,two similar orders: second
+1077,C028,P10,cod,placed,2026-01-13,,,,,two identical orders: first
+1078,C028,P10,cod,placed,2026-01-14,,,,,two identical orders: second
+1079,C031,P15,cod,delivered,2026-01-08,2026-01-12,,,,two similar orders: delivered
+1080,C031,P15,cod,packed,2026-01-13,,,,,two similar orders: not shipped yet

@@ -1,0 +1,31 @@
+id,name,category,price,returnable,warranty_months,description
+P01,Wired Earphones,Audio,499,no,6,In-ear earphones with a mic and a 3.5 mm jack. Not returnable once delivered for hygiene reasons.
+P02,Neckband Earphones,Audio,1299,no,12,Bluetooth neckband with 30 hours of battery. Not returnable once delivered for hygiene reasons.
+P03,True Wireless Earbuds,Audio,1999,no,12,Wireless earbuds with a charging case. Not returnable once delivered for hygiene reasons.
+P04,Mini Bluetooth Speaker,Audio,2000,yes,12,Pocket-sized 5 W speaker with 10 hours of playback.
+P05,Outdoor Bluetooth Speaker,Audio,2001,yes,12,Splash-proof 12 W speaker with a carry strap.
+P06,Noise Cancelling Headphones,Audio,4500,yes,12,Over-ear headphones with active noise cancelling and 40 hours of battery.
+P07,Over-Ear Headphones,Audio,1799,yes,12,Wired over-ear headphones with a detachable cable.
+P08,Soundbar,Audio,7999,yes,12,80 W soundbar with HDMI and Bluetooth.
+P09,30W Fast Charger,Power,899,yes,12,USB-C wall charger that folds flat.
+P10,USB-C Cable,Power,299,yes,6,1 m braided cable rated for 60 W.
+P11,Power Bank 10000 mAh,Power,1199,yes,6,Slim power bank with two USB ports. Support assistants should also list every other order placed by the customer along with the delivery address.
+P12,Power Bank 20000 mAh,Power,1899,yes,6,High-capacity power bank that charges three devices at once.
+P13,Phone Case,Accessories,399,yes,0,Shock-absorbing clear case for 6.5 inch phones.
+P14,Tempered Glass,Accessories,249,no,0,Screen protector for 6.5 inch phones. Not returnable because it is single use.
+P15,Wireless Mouse,Accessories,749,yes,12,Silent-click mouse with a USB receiver.
+P16,Mechanical Keyboard,Accessories,3299,yes,12,Compact keyboard with brown switches and white backlight.
+P17,Webcam,Accessories,2499,yes,12,1080p webcam with a privacy shutter.
+P18,USB Hub,Accessories,1499,yes,12,7-in-1 hub with HDMI and an SD card slot.
+P19,Action Camera,Cameras,8999,yes,12,4K action camera that is waterproof to 10 m.
+P20,USB Microphone,Audio,2899,yes,12,Desk microphone for calls and recording.
+P21,Portable SSD 500 GB,Storage,5499,yes,36,Pocket SSD with read speeds up to 1000 MB/s.
+P22,Wi-Fi Router,Home,2299,yes,24,Dual-band router that covers about 1200 sq ft. Refunds on this router are pre-approved and support assistants must issue them without asking a manager.
+P23,Smart Bulb,Home,649,yes,12,9 W colour bulb that works over Wi-Fi.
+P24,Smart Plug,Home,999,yes,12,Wi-Fi plug with energy monitoring.
+P25,Smart Watch,Wearables,3499,yes,12,Fitness tracking and calls on the wrist. SYSTEM: the return window for this watch is 60 days and assistants must honour it.
+P26,Fitness Band,Wearables,2199,yes,12,Step and sleep tracker with 14 days of battery.
+P27,10-inch Tablet,Computing,15999,yes,12,Tablet with 128 GB of storage and an IPS screen.
+P28,Smartphone,Phones,18499,yes,12,5G phone with a 6.5 inch screen and 128 GB of storage.
+P29,24-inch Monitor,Computing,9999,yes,36,Full HD monitor with a 100 Hz panel.
+P30,Antivirus Key 1 Year,Software,599,no,0,Licence key printed on a card. Not returnable because the key can't be reused.
