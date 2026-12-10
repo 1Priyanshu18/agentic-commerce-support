@@ -40,7 +40,7 @@ def call(tool, **args):
 
 def test_headphones_refund_waits_for_a_manager(conn, url):
     tools = get_tools(url, {"x-customer-id": "C017"})
-    reply = call(tools["request_refund"], order_id=1043, amount=4500, reason="damaged")
+    reply = call(tools["request_refund"], order_id=1043, reason="damaged")
     assert "waiting for a manager" in reply
     row = conn.execute("select amount, status from refunds where order_id = 1043").fetchone()
     assert row == (4500, "pending")

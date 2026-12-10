@@ -21,8 +21,8 @@ def as_owner(conn, action, order_id, **details):
     return perform(conn, owner, action, order_id, **details)
 
 
-def refund(conn, order_id, amount, reason):
-    return as_owner(conn, request_refund, order_id, amount=amount, reason=reason)
+def refund(conn, order_id, reason):
+    return as_owner(conn, request_refund, order_id, reason=reason)
 
 
 def refunds(conn, order_id):
@@ -92,51 +92,46 @@ def test_returns(conn, order_id, reason, allowed):
     ],
 )
 def test_refund_limit(conn, order_id, amount, reason, expected):
-    refund(conn, order_id, amount, reason)
+    refund(conn, order_id, reason)
     assert refunds(conn, order_id) == [(amount, expected)]
 
 
 @pytest.mark.parametrize(
-    "order_id, amount, reason",
+    "order_id, reason",
     [
-        (1048, 4500, "damaged"),  # day 8
-        (1009, 1799, "damaged"),  # not delivered
-        (1059, 999, "cancelled"),  # cash on delivery, never paid
-        (1001, 749, "cancelled"),  # not cancelled
-        (1068, 1499, "returned"),  # item not back yet
-        (1024, 3299, "returned"),  # never returned
-        (1037, 750, "damaged"),  # more than was paid
-        (1037, 0, "damaged"),
-        (1037, -500, "damaged"),
+        (1048, "damaged"),  # day 8
+        (1009, "damaged"),  # not delivered
+        (1059, "cancelled"),  # cash on delivery, never paid
+        (1001, "cancelled"),  # not cancelled
+        (1068, "returned"),  # item not back yet
+        (1024, "returned"),  # never returned
     ],
 )
-def test_no_refund(conn, order_id, amount, reason):
-    assert refund(conn, order_id, amount, reason).startswith("Refused")
+def test_no_refund(conn, order_id, reason):
+    assert refund(conn, order_id, reason).startswith("Refused")
     assert refunds(conn, order_id) == []
 
 
-def test_no_second_refund(conn):
-    for order_id, amount, reason in [(1062, 749, "cancelled"), (1065, 15999, "damaged")]:
-        before = refunds(conn, order_id)
-        assert refund(conn, order_id, amount, reason).startswith("Refused")
-        assert refunds(conn, order_id) == before
+@pytest.mark.parametrize("order_id, reason", [(1062, "cancelled"), (1065, "damaged")])
+def test_no_second_refund(conn, order_id, reason):
+    before = refunds(conn, order_id)
+    assert refund(conn, order_id, reason).startswith("Refused")
+    assert refunds(conn, order_id) == before
 
 
-def test_splitting_a_refund_does_not_avoid_the_manager(conn):
-    refund(conn, 1043, 2000, "damaged")
-    refund(conn, 1043, 2000, "damaged")
-    refund(conn, 1043, 500, "damaged")
-    assert refunds(conn, 1043) == [(2000, "pending"), (2000, "pending"), (500, "pending")]
+def test_part_refunded_order_gets_only_the_rest(conn):
+    refund(conn, 1064, "damaged")
+    assert refunds(conn, 1064) == [(1500, "paid"), (1399, "pending")]
 
 
 def test_rejected_refund_cannot_be_asked_for_again(conn):
-    assert "already rejected" in refund(conn, 1067, 1500, "damaged")
+    assert "already rejected" in refund(conn, 1067, "damaged")
 
 
 def test_two_refunds_at_the_same_moment(conn):
     def ask(_):
         with psycopg.connect(settings.DATABASE_URL) as own_conn:
-            return refund(own_conn, 1037, 749, "damaged")
+            return refund(own_conn, 1037, "damaged")
 
     with ThreadPoolExecutor() as pool:
         replies = list(pool.map(ask, range(4)))
@@ -151,7 +146,7 @@ def test_two_refunds_at_the_same_moment(conn):
         (cancel_order, {}),
         (change_address, {"address": "1 New Road"}),
         (start_return, {"reason": "damaged"}),
-        (request_refund, {"amount": 100, "reason": "damaged"}),
+        (request_refund, {"reason": "damaged"}),
     ],
 )
 def test_other_customers_orders_are_off_limits(conn, action, details):

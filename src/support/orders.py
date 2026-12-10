@@ -114,22 +114,16 @@ def start_return(conn, order, reason):
     return f"The return for order {order['id']} has started. A courier will collect the item."
 
 
-def request_refund(conn, order, amount, reason):
+def request_refund(conn, order, reason):
     check_refund_due(conn, order, reason)
-    if amount <= 0:
-        raise Refused("the refund has to be more than ₹0.")
-
     refunds = conn.execute(
         "select amount, status from refunds where order_id = %s", (order["id"],)
     ).fetchall()
     if any(status == "rejected" for _, status in refunds):
         raise Refused("a manager already rejected a refund on this order.")
-    already = sum(a for a, _ in refunds)
-    if already + amount > order["amount"]:
-        raise Refused(
-            f"the customer paid ₹{order['amount']:,} and ₹{already:,} of it is already"
-            f" refunded or waiting for a manager. At most ₹{order['amount'] - already:,} is left."
-        )
+    amount = order["amount"] - sum(a for a, _ in refunds)
+    if amount == 0:
+        raise Refused(f"order {order['id']} is already refunded or waiting for a manager.")
 
     status = "paid" if order["amount"] <= settings.AUTO_REFUND_LIMIT else "pending"
     conn.execute(

@@ -21,12 +21,10 @@ Today is {settings.TODAY:%d %B %Y}. The customer is logged in."""
 ORDER_RULES = """- Always call get_order before you change an order or refund it.
 - If you don't know the order number, call list_orders. If several could fit, ask which.
 - Only do what the customer asked for.
-- A refund is for the full amount shown by get_order.
 - A damaged item is refunded without a return.
 - After cancelling a prepaid order, request the refund with reason "cancelled".
 - Finish every step before you reply. Never say you will do something later.
-- If a tool replies "Refused", nothing happened. If the amount was wrong, try again with the right
-  one. Otherwise don't retry. Say it can't be done and why.
+- If a tool replies "Refused", nothing happened. Don't retry. Say it can't be done and why.
 - If a refund is waiting for a manager, say so. It is not paid yet."""
 
 POLICY_RULES = """- For questions about rules, use search_policies and answer only from the result.

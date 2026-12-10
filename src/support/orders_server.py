@@ -50,11 +50,10 @@ def start_return(ctx: Context, order_id: int, reason: Literal["changed mind", "d
 
 @mcp.tool()
 def request_refund(
-    ctx: Context, order_id: int, amount: int, reason: Literal["cancelled", "returned", "damaged"]
+    ctx: Context, order_id: int, reason: Literal["cancelled", "returned", "damaged"]
 ) -> str:
-    """Request a refund in rupees, no more than the amount shown by get_order. On expensive orders
-    it waits for a manager."""
-    return perform(ctx, orders.request_refund, order_id, amount=amount, reason=reason)
+    """Refund an order in full. On expensive orders the refund waits for a manager."""
+    return perform(ctx, orders.request_refund, order_id, reason=reason)
 
 
 if __name__ == "__main__":
