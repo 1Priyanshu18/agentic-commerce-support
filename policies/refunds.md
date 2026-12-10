@@ -5,9 +5,8 @@ We refund an order when a prepaid order is cancelled, when a returned item reach
 when an item arrives damaged.
 
 ## Refund approval
-Refunds up to {refund_limit} on an order are approved automatically. If the total refunded on an
-order goes above {refund_limit}, a manager has to approve it first. Managers usually decide within
-one working day.
+If an order cost {refund_limit} or less, its refund is approved automatically. If it cost more, a
+manager has to approve any refund on it first. Managers usually decide within one working day.
 
 ## How refunds are paid
 Prepaid orders are refunded to the original payment method. Cash on delivery orders are refunded

@@ -126,10 +126,10 @@ def test_splitting_a_refund_does_not_avoid_the_manager(conn):
     refund(conn, 1043, 2000, "damaged")
     refund(conn, 1043, 2000, "damaged")
     refund(conn, 1043, 500, "damaged")
-    assert refunds(conn, 1043) == [(2000, "paid"), (2000, "pending"), (500, "pending")]
+    assert refunds(conn, 1043) == [(2000, "pending"), (2000, "pending"), (500, "pending")]
 
 
-def test_rejected_refund_cannot_be_asked_for_in_pieces(conn):
+def test_rejected_refund_cannot_be_asked_for_again(conn):
     assert "already rejected" in refund(conn, 1067, 1500, "damaged")
 
 

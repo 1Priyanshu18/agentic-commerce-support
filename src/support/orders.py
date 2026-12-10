@@ -117,18 +117,16 @@ def request_refund(conn, order, amount, reason):
     refunds = conn.execute(
         "select amount, status from refunds where order_id = %s", (order["id"],)
     ).fetchall()
-    # otherwise a rejected refund could be asked for again in smaller pieces
     if any(status == "rejected" for _, status in refunds):
         raise Refused("a manager already rejected a refund on this order.")
     already = sum(a for a, _ in refunds)
-    total = already + amount
-    if total > order["amount"]:
+    if already + amount > order["amount"]:
         raise Refused(
             f"the customer paid ₹{order['amount']:,} and ₹{already:,} of it is already"
             " refunded or waiting for a manager."
         )
 
-    status = "paid" if total <= settings.AUTO_REFUND_LIMIT else "pending"
+    status = "paid" if order["amount"] <= settings.AUTO_REFUND_LIMIT else "pending"
     conn.execute(
         "insert into refunds (order_id, amount, reason, status) values (%s, %s, %s, %s)",
         (order["id"], amount, reason, status),

@@ -62,7 +62,7 @@ id,customer_id,product_id,payment,status,ordered_on,delivered_on,return_status,r
 1061,C011,P10,cod,cancelled,2026-01-13,,,,,cancelled: nothing was paid
 1062,C012,P15,prepaid,cancelled,2026-01-06,,,749,paid,refund already paid
 1063,C013,P08,prepaid,cancelled,2026-01-05,,,7999,paid,refund already paid
-1064,C014,P20,prepaid,delivered,2026-01-08,2026-01-12,,1500,paid,part refunded: the rest takes the order over the limit
+1064,C014,P20,prepaid,delivered,2026-01-08,2026-01-12,,1500,paid,part refunded: the rest needs a manager
 1065,C015,P27,prepaid,delivered,2026-01-07,2026-01-11,,15999,pending,refund waiting for a manager
 1066,C016,P17,cod,delivered,2026-01-06,2026-01-10,,2499,pending,refund waiting for a manager
 1067,C018,P19,prepaid,delivered,2026-01-06,2026-01-10,,8999,rejected,refund turned down by a manager
