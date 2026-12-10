@@ -138,6 +138,35 @@ def request_refund(conn, order, reason):
     )
 
 
+def decide_refund(conn, refund_id, approve, note=None):
+    """A manager's yes or no to a pending refund. Not available to any agent."""
+    with conn.transaction():
+        found = conn.execute(
+            "select r.order_id, r.reason, o.customer_id from refunds r"
+            " join orders o on o.id = r.order_id where r.id = %s",
+            (refund_id,),
+        ).fetchone()
+        if found is None:
+            raise Refused(f"there is no refund {refund_id}.")
+        order_id, reason, customer_id = found
+        order = find_order(conn, customer_id, order_id)
+        # read after the order is locked, so a double click can't decide twice
+        status = conn.execute("select status from refunds where id = %s", (refund_id,)).fetchone()
+        if status[0] != "pending":
+            raise Refused(f"refund {refund_id} is already {status[0]}.")
+        if approve:
+            check_refund_due(conn, order, reason)
+        conn.execute(
+            "update refunds set status = %s, manager_note = %s where id = %s",
+            ("paid" if approve else "rejected", note, refund_id),
+        )
+        conn.execute(
+            "insert into audit_log (actor, action, order_id, outcome, detail)"
+            " values ('manager', %s, %s, 'done', %s)",
+            ("approve_refund" if approve else "reject_refund", order_id, note),
+        )
+
+
 def check_not_shipped(order):
     if order["status"] not in ("placed", "packed"):
         raise Refused(f"order {order['id']} is already {order['status']}.")

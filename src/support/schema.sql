@@ -1,7 +1,7 @@
 create extension if not exists vector;
 
 drop table if exists customers, products, orders, returns, refunds, tickets, policy_sections,
-    audit_log cascade;
+    audit_log, chats cascade;
 
 create table customers (
     id text primary key,
@@ -46,7 +46,8 @@ create table refunds (
     amount int not null check (amount > 0),
     reason text not null,
     status text not null check (status in ('pending', 'paid', 'rejected')),
-    manager_note text
+    manager_note text,
+    chat_id text
 );
 
 create table tickets (
@@ -73,4 +74,10 @@ create table audit_log (
     order_id int,
     outcome text not null check (outcome in ('done', 'refused')),
     detail text
+);
+
+create table chats (
+    id text primary key,
+    customer_id text not null references customers,
+    ended boolean not null default false
 );

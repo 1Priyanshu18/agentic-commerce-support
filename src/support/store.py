@@ -3,6 +3,8 @@ import random
 from datetime import timedelta
 from pathlib import Path
 
+from langgraph.store.postgres import PostgresStore
+
 from support import knowledge, settings
 
 ROOT = Path(__file__).parents[2]
@@ -54,6 +56,16 @@ def build_store(conn):
             "insert into policy_sections values (%s, %s, %s, %s, %s)",
             [(*section, vector) for section, vector in zip(sections, vectors, strict=True)],
         )
+    seed_notes()
+
+
+def seed_notes():
+    with PostgresStore.from_conn_string(settings.DATABASE_URL) as store:
+        store.setup()
+        for item in store.search(("notes",), limit=1000):
+            store.delete(item.namespace, item.key)
+        for i, row in enumerate(read_csv("notes")):
+            store.put(("notes", row["customer_id"]), f"seed-{i}", {"text": row["note"]})
 
 
 def ordinary_orders(customers, products, test_orders, count=120):
