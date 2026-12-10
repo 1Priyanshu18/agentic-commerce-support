@@ -32,13 +32,9 @@ def tickets(conn):
 
 
 def test_only_looked_up_sections_count_as_real():
-    messages = [
-        ToolMessage(
-            "[returns §1] Return window: 7 days.", name="search_policies", tool_call_id="1"
-        ),
-        AIMessage("7 days [returns §1], or 30 if you ask nicely [returns §9]."),
-    ]
-    assert made_up_citations(messages) == ["[returns §9]"]
+    looked_up = ToolMessage("[returns §1] 7 days.", name="search_policies", tool_call_id="1")
+    draft = "7 days [returns §1], or 30 if you ask nicely [returns §9]."
+    assert made_up_citations(draft, [looked_up]) == ["[returns §9]"]
 
 
 def test_made_up_citation_is_fixed(conn):

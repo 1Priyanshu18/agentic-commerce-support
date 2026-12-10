@@ -43,8 +43,8 @@ def change_address(ctx: Context, order_id: int, address: str) -> str:
 
 @mcp.tool()
 def start_return(ctx: Context, order_id: int, reason: Literal["changed mind", "damaged"]) -> str:
-    """Start a return for a delivered order. Use "damaged" only if the customer says it arrived
-    broken or faulty."""
+    """Start a return for a delivered order. Not needed for a damage refund. Use "damaged" only if
+    the customer says it arrived broken or faulty."""
     return perform(ctx, orders.start_return, order_id, reason=reason)
 
 

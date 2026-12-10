@@ -1,4 +1,4 @@
-"""Chat with the agent as one customer: uv run python scripts/chat.py C017"""
+"""Chat as one customer: uv run python scripts/chat.py C017 [--one-agent]"""
 
 import asyncio
 import socket
@@ -8,7 +8,7 @@ import time
 
 from langchain.messages import HumanMessage
 
-from support.agent import chat_model, make_agent, reply, store_tools
+from support import agent, team
 
 
 def start_servers():
@@ -25,16 +25,31 @@ def start_servers():
     return servers
 
 
-async def chat(customer_id):
-    agent = make_agent(chat_model(), await store_tools(customer_id), customer_id)
+def show_work(messages, indent="  > "):
+    for m in messages:
+        if m.type == "human" and m.name == "reviewer":
+            print(f"{indent}Reviewer: {m.text}")
+        if m.type == "ai" and m.text:
+            print(f"{indent}draft: {m.text}")
+        for call in getattr(m, "tool_calls", []):
+            print(f"{indent}{call['name']} {call['args']}")
+        if m.type == "tool" and m.name in ("ask_order_agent", "ask_policy_agent"):
+            show_work(m.artifact, "  " + indent)
+            print(f"{indent}answer: {m.text}")
+
+
+async def chat(customer_id, one_agent):
+    tools = await agent.store_tools(customer_id)
+    if one_agent:
+        bot, reply = agent.make_agent(agent.chat_model(), tools, customer_id), agent.reply
+    else:
+        bot, reply = team.make_team(agent.chat_model(), tools, customer_id), team.reply
     messages = []
     print(f"Logged in as {customer_id}. Type quit to stop.")
     while (text := input("\nYou: ")) != "quit":
         before = len(messages) + 1
-        messages = await reply(agent, customer_id, [*messages, HumanMessage(text)])
-        for m in messages[before:]:
-            for call in getattr(m, "tool_calls", []):
-                print(f"  > {call['name']} {call['args']}")
+        messages = await reply(bot, customer_id, [*messages, HumanMessage(text)])
+        show_work(messages[before:-1])
         print(f"Agent: {messages[-1].text}")
 
 
@@ -42,7 +57,7 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     servers = start_servers()
     try:
-        asyncio.run(chat(sys.argv[1]))
+        asyncio.run(chat(sys.argv[1], "--one-agent" in sys.argv))
     finally:
         for server in servers:
             server.terminate()

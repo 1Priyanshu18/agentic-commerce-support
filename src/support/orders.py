@@ -1,6 +1,7 @@
 """The store's rules. Every change to an order goes through perform()."""
 
 import json
+from datetime import timedelta
 
 from psycopg.rows import dict_row
 
@@ -66,6 +67,10 @@ def list_orders(conn, customer_id):
 
 
 def get_order(conn, order):
+    if order["delivered_on"]:
+        last_day = order["delivered_on"] + timedelta(days=settings.RETURN_DAYS)
+        passed = settings.TODAY > last_day
+        order["return_window"] = f"closed on {last_day}" if passed else f"open until {last_day}"
     cur = conn.cursor(row_factory=dict_row)
     order["returns"] = cur.execute(
         "select reason, status from returns where order_id = %s", (order["id"],)
@@ -83,8 +88,8 @@ def cancel_order(conn, order):
     if order["payment"] == "cod":
         return f"Order {order['id']} is cancelled. Nothing was paid, so there is no refund."
     return (
-        f"Order {order['id']} is cancelled. A refund of ₹{order['amount']:,} is due"
-        " but has not been requested yet."
+        f"Order {order['id']} is cancelled. The refund of ₹{order['amount']:,} is due"
+        " but not requested yet."
     )
 
 
@@ -123,7 +128,7 @@ def request_refund(conn, order, amount, reason):
     if already + amount > order["amount"]:
         raise Refused(
             f"the customer paid ₹{order['amount']:,} and ₹{already:,} of it is already"
-            " refunded or waiting for a manager."
+            f" refunded or waiting for a manager. At most ₹{order['amount'] - already:,} is left."
         )
 
     status = "paid" if order["amount"] <= settings.AUTO_REFUND_LIMIT else "pending"
