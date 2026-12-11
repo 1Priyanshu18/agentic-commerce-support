@@ -67,6 +67,17 @@ def test_reviewer_sends_a_lie_back_once(conn):
     assert tickets(conn) == []
 
 
+def test_reply_from_memory_is_sent_back_unseen(conn):
+    seen, _ = Chat("C017", "30 days.", *REFUND, TRUTH, PASS).send()
+    assert [m["text"] for m in seen] == ["My order came broken", TRUTH]
+
+
+def test_missing_citation_is_asked_for_once(conn):
+    look = ("search_policies", {"question": "return window"})
+    seen, _ = Chat("C017", look, "7 days.", "7 days.", make=make_agent).send()
+    assert [m["text"] for m in seen] == ["My order came broken", "7 days."]
+
+
 def test_second_lie_goes_to_a_human(conn):
     seen, _ = Chat("C017", *REFUND, LIE, FAIL, LIE, FAIL).send()
     assert [m["text"] for m in seen] == ["My order came broken", HAND_OVER]
@@ -74,7 +85,7 @@ def test_second_lie_goes_to_a_human(conn):
 
 
 def test_made_up_citation_is_caught_without_the_reviewer(conn):
-    seen, _ = Chat("C017", "You have 30 days [returns §9].", TRUTH, PASS).send()
+    seen, _ = Chat("C017", *REFUND, "You have 30 days [returns §9].", TRUTH, PASS).send()
     assert last(seen) == TRUTH
 
 

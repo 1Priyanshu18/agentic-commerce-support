@@ -48,7 +48,10 @@ def find_order(conn, customer_id, order_id):
     )
     if order is None:
         # same words whether it doesn't exist or belongs to someone else
-        raise Refused(f"there is no order {order_id} on this customer's account.")
+        raise Refused(
+            f"there is no order {order_id} on this customer's account. "
+            f"Their orders: {list_orders(conn, customer_id)}"
+        )
     return order
 
 
@@ -67,6 +70,7 @@ def list_orders(conn, customer_id):
 
 
 def get_order(conn, order):
+    order["customer_has_paid"] = order["payment"] == "prepaid" or order["status"] == "delivered"
     if order["delivered_on"]:
         last_day = order["delivered_on"] + timedelta(days=settings.RETURN_DAYS)
         passed = settings.TODAY > last_day

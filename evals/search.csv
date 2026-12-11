@@ -1,0 +1,21 @@
+question,section
+Till when can I send a product back?,returns 1
+My earphones are fine but can I return them anyway?,returns 2
+Do I have to pay the courier who picks up my return?,returns 3
+Can I trade this for another colour?,returns 5
+Why is someone checking my refund?,refunds 2
+"I paid the delivery person in cash, so how will you give it back?",refunds 3
+I don't want what I ordered yesterday,cancellations 1
+The parcel has left your warehouse but I want to stop it,cancellations 2
+How soon will my stuff get here?,shipping 1
+Is there a fee for bringing it to my door?,shipping 2
+I gave you the wrong house number,shipping 3
+Do you send things to Nepal?,shipping 4
+I missed the delivery guy twice,shipping 5
+Can I use Google Pay?,payments 1
+Can I switch from card to cash?,payments 3
+My bank took the money but there is no order,payments 4
+I dropped it and it broke. Is that covered?,warranty 2
+Where do I take it to get it repaired?,warranty 3
+The box was crushed and the thing inside is in pieces,damaged 1
+Who else can look at what I bought?,privacy 2

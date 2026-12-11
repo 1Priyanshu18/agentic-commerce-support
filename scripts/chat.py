@@ -1,10 +1,7 @@
 """Chat as one customer: uv run python scripts/chat.py C017 [--one-agent]"""
 
 import asyncio
-import socket
-import subprocess
 import sys
-import time
 import uuid
 
 import psycopg
@@ -15,20 +12,14 @@ from support.agent import chat_model
 from support.chat_graph import HELPERS
 from support.memory import load_notes, save_notes
 from support.orders import decide_refund
+from support.servers import start
 
 
 def start_servers():
-    modules = {8001: "support.orders_server", 8002: "support.knowledge_server"}
-    servers = [
-        subprocess.Popen(
-            [sys.executable, "-m", m], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-        )
-        for m in modules.values()
+    return [
+        start("support.orders_server", settings.ORDERS_PORT),
+        start("support.knowledge_server", settings.KNOWLEDGE_PORT),
     ]
-    for port in modules:
-        while socket.socket().connect_ex(("127.0.0.1", port)):
-            time.sleep(0.2)
-    return servers
 
 
 def show_work(messages, indent="  > "):

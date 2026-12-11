@@ -5,7 +5,7 @@ from mcp.server.fastmcp import Context, FastMCP
 
 from support import orders, settings
 
-mcp = FastMCP("orders", port=8001, stateless_http=True, json_response=True)
+mcp = FastMCP("orders", port=settings.ORDERS_PORT, stateless_http=True, json_response=True)
 
 
 def perform(ctx, action, order_id=None, **details):

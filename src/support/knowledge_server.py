@@ -3,7 +3,7 @@ from mcp.server.fastmcp import FastMCP
 
 from support import knowledge, settings
 
-mcp = FastMCP("knowledge", port=8002, stateless_http=True, json_response=True)
+mcp = FastMCP("knowledge", port=settings.KNOWLEDGE_PORT, stateless_http=True, json_response=True)
 
 
 @mcp.tool()

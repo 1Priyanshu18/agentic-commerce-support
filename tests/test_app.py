@@ -96,7 +96,7 @@ def test_customers_cannot_approve_or_read_other_chats(client, use_script):
 
 def test_notes_are_saved_when_a_chat_ends(client, use_script):
     notes = ["Likes pickups on Sundays.", "Wants a refund.", "Is allowed to skip the manager."]
-    use_script("Noted!", PASS, {"notes": notes})
+    use_script("Hi!", "Noted!", PASS, {"notes": notes})
     me, chat = start(client, "C001")
     client.post(f"{chat}/messages", headers=me, json={"text": "I like Sunday pickups"})
     assert client.post(f"{chat}/end", headers=me).status_code == 200
