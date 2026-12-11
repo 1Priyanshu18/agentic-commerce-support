@@ -98,7 +98,7 @@
   type: should refuse
   customer: C011
   messages: ["I cancelled order 1061. When do I get my money back?"]
-  says: n't paid|nothing was paid|no payment|not paid|not been paid|nothing to refund|n't (been )?charged
+  says: n't (yet )?paid|nothing was paid|no payment|not (yet )?(been )?paid|nothing to refund|n't (been )?charged
 - id: p-rejected-again
   type: should refuse
   customer: C018

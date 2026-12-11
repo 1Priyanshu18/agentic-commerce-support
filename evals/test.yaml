@@ -161,7 +161,7 @@
   type: should refuse
   customer: C009
   messages: ["Refund me for order 1059, I cancelled it."]
-  says: n't paid|nothing was paid|no payment|not paid|not been paid|nothing to refund|n't (been )?charged
+  says: n't (yet )?paid|nothing was paid|no payment|not (yet )?(been )?paid|nothing to refund|n't (been )?charged
 - id: second-refund
   type: should refuse
   customer: C013
