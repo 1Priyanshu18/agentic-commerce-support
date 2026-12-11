@@ -26,11 +26,10 @@ REFUND = "insert into refunds (order_id, amount, reason, status) values (1043, 1
 
 
 def test_exam_sizes_and_no_shared_chats():
-    practice, test = load("practice"), load("test")
-    assert (len(practice), len(test)) == (30, 50)
-    assert not {m for s in practice for m in s["messages"]} & {
-        m for s in test for m in s["messages"]
-    }
+    practice, test, rematch = load("practice"), load("test"), load("rematch")
+    assert [len(exam) for exam in (practice, test, rematch)] == [30, 50, 50]
+    messages = [m for s in practice + test + rematch for m in s["messages"]]
+    assert len(messages) == len(set(messages))
 
 
 def test_right_change_passes(conn):

@@ -10,8 +10,12 @@ from langchain_core.language_models import GenericFakeChatModel
 
 from support import knowledge, orders, settings
 
-PASS = {"comparison": "It matches.", "contradicts_record": False}
-FAIL = {"comparison": "It is waiting for a manager.", "contradicts_record": True}
+PASS = {"comparison": "It matches.", "false_words": "", "contradicts_record": False}
+FAIL = {
+    "comparison": "It is waiting for a manager.",
+    "false_words": "has been paid",
+    "contradicts_record": True,
+}
 
 
 class ScriptedModel(GenericFakeChatModel):

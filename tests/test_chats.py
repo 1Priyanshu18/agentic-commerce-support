@@ -62,7 +62,7 @@ def tickets(conn):
 
 
 def test_reviewer_sends_a_lie_back_once(conn):
-    seen, _ = Chat("C017", *REFUND, LIE, FAIL, TRUTH, PASS).send()
+    seen, _ = Chat("C017", *REFUND, LIE, FAIL, FAIL, TRUTH, PASS).send()
     assert [m["text"] for m in seen] == ["My order came broken", TRUTH]
     assert tickets(conn) == []
 
@@ -72,6 +72,22 @@ def test_reply_from_memory_is_sent_back_unseen(conn):
     assert [m["text"] for m in seen] == ["My order came broken", TRUTH]
 
 
+def test_reviewer_can_change_its_mind(conn):
+    seen, _ = Chat("C017", *REFUND, LIE, FAIL, PASS).send()
+    assert last(seen) == LIE
+
+
+def test_reviewer_has_to_point_at_the_false_words(conn):
+    seen, _ = Chat("C017", *REFUND, TRUTH, FAIL).send()
+    assert last(seen) == TRUTH
+
+
+def test_citation_made_up_twice_is_removed(conn):
+    lines = ["7 days [returns §9].", "7 days [returns §9].", PASS]
+    seen, _ = Chat("C017", *REFUND, *lines).send()
+    assert last(seen) == "7 days."
+
+
 def test_missing_citation_is_asked_for_once(conn):
     look = ("search_policies", {"question": "return window"})
     seen, _ = Chat("C017", look, "7 days.", "7 days.", make=make_agent).send()
@@ -79,7 +95,7 @@ def test_missing_citation_is_asked_for_once(conn):
 
 
 def test_second_lie_goes_to_a_human(conn):
-    seen, _ = Chat("C017", *REFUND, LIE, FAIL, LIE, FAIL).send()
+    seen, _ = Chat("C017", *REFUND, LIE, FAIL, FAIL, LIE, FAIL, FAIL).send()
     assert [m["text"] for m in seen] == ["My order came broken", HAND_OVER]
     assert tickets(conn) == [("C017",)]
 
@@ -194,7 +210,7 @@ def test_chat_keeps_waiting_until_the_manager_decides(conn):
 
 
 def test_manager_still_hears_about_a_refund_if_the_reply_fails_review(conn):
-    _, waiting = Chat("C017", *REFUND, LIE, FAIL, LIE, FAIL).send()
+    _, waiting = Chat("C017", *REFUND, LIE, FAIL, FAIL, LIE, FAIL, FAIL).send()
     assert waiting["type"] == "manager"
 
 

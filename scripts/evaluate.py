@@ -102,7 +102,7 @@ def report(out):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("exam", choices=["practice", "test"])
+    parser.add_argument("exam", choices=["practice", "test", "rematch"])
     parser.add_argument("--versions", nargs="+", choices=VERSIONS, default=VERSIONS[:2])
     parser.add_argument("--only", nargs="+", help="ids of the scenarios to run")
     parser.add_argument("--runs", type=int, default=1)

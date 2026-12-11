@@ -1,5 +1,7 @@
 """One turn of a chat: the agent drafts a reply, it is checked, and large refunds wait."""
 
+import re
+
 import psycopg
 from langchain.agents.middleware.model_call_limit import ModelCallLimitExceededError
 from langchain.messages import AIMessage, HumanMessage, ToolMessage
@@ -10,6 +12,7 @@ from langgraph.types import interrupt
 from support import settings
 
 HAND_OVER = "I'm passing this to a colleague, who will get back to you."
+CITATION = re.compile(r"\[\w+ §\d+\]")
 HELPERS = ("ask_order_agent", "ask_policy_agent")
 
 
@@ -31,11 +34,18 @@ def build_chat(agent, check, customer_id, checkpointer):
         return {"messages": out["messages"], "stuck": False}
 
     async def review(state):
-        problem = await check(state["messages"])
+        messages, first = state["messages"], state["drafts"] == 0
+        problem = (first and citation_problem(messages)) or await check(messages)
         update = {"drafts": state["drafts"] + 1, "approved": not problem}
         if problem:
-            note = f"(From the Reviewer, not the customer) {problem} Fix your reply."
+            note = f"(From the Reviewer, not the customer) {problem}"
+            note += " Write your whole reply again, without mentioning this."
             update["messages"] = [HumanMessage(note, name="reviewer")]
+        elif made_up_citations(messages):
+            reply = messages[-1].text
+            for citation in made_up_citations(messages):
+                reply = reply.replace(f" {citation}", "").replace(citation, "")
+            update["messages"] = [AIMessage(reply, id=messages[-1].id)]
         return update
 
     def hand_over(state):
@@ -99,6 +109,25 @@ def tool_results(messages):
     return [
         m for m in with_helpers(messages) if isinstance(m, ToolMessage) and m.name not in HELPERS
     ]
+
+
+def looked_up(messages):
+    """The policy sections that searches returned, like {"[returns §1]"}."""
+    searches = [m.text for m in tool_results(messages) if m.name == "search_policies"]
+    return set(CITATION.findall("\n".join(searches)))
+
+
+def made_up_citations(messages):
+    return set(CITATION.findall(messages[-1].text)) - looked_up(messages)
+
+
+def citation_problem(messages):
+    made_up = made_up_citations(messages)
+    if made_up:
+        return f"Nobody looked up {', '.join(sorted(made_up))}, so look it up or leave it out."
+    if looked_up(messages) and not CITATION.search(messages[-1].text):
+        return "You used the store's policies but didn't cite them, like [returns §1]."
+    return ""
 
 
 def refund_requests(messages):

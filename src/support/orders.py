@@ -59,7 +59,8 @@ def list_orders(conn, customer_id):
     rows = (
         conn.cursor(row_factory=dict_row)
         .execute(
-            "select o.id, p.name as product, o.amount, o.status, o.ordered_on from orders o"
+            "select o.id, p.name as product, o.amount, o.status, o.ordered_on,"
+            " o.delivered_on from orders o"
             " join products p on p.id = o.product_id"
             " where o.customer_id = %s order by o.ordered_on desc, o.id desc",
             (customer_id,),
@@ -71,14 +72,14 @@ def list_orders(conn, customer_id):
 
 def get_order(conn, order):
     order["customer_has_paid"] = order["payment"] == "prepaid" or order["status"] == "delivered"
-    if order["delivered_on"]:
-        last_day = order["delivered_on"] + timedelta(days=settings.RETURN_DAYS)
-        passed = settings.TODAY > last_day
-        order["return_window"] = f"closed on {last_day}" if passed else f"open until {last_day}"
     cur = conn.cursor(row_factory=dict_row)
     order["returns"] = cur.execute(
         "select reason, status from returns where order_id = %s", (order["id"],)
     ).fetchall()
+    if order["delivered_on"] and not order["returns"]:
+        last_day = order["delivered_on"] + timedelta(days=settings.RETURN_DAYS)
+        passed = settings.TODAY > last_day
+        order["return_window"] = f"closed on {last_day}" if passed else f"open until {last_day}"
     order["refunds"] = cur.execute(
         "select amount, reason, status, manager_note from refunds where order_id = %s order by id",
         (order["id"],),
